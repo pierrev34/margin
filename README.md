@@ -2,7 +2,7 @@
 
 Mark up any web page in Safari. Highlight it, comment on it, write in the margins, draw a star next to the good part. Everything saves as plain files on your Mac.
 
-[![Margin marking up the Wikipedia page for the toco toucan](media/margin.webp)](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.1/media/margin.mp4)
+[![Margin marking up the Wikipedia page for the toco toucan](media/margin.webp)](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.2/media/margin.mp4)
 
 ## What it does
 
@@ -12,7 +12,7 @@ Mark up any web page in Safari. Highlight it, comment on it, write in the margin
 - **Ask** a question about what you're reading and keep the answer as a note (optional, see below)
 - **Projects** group pages you're reading for the same thing
 - **Library** keeps a full copy of every page you mark, so your notes survive the page changing or going away
-- **Copy for chat** turns a whole project's notes into text you can paste into any AI chat
+- **Copy as Markdown** turns a whole project's notes into Markdown you can paste anywhere
 
 PDFs and Safari's Reader view don't work, because Safari doesn't run extensions there.
 

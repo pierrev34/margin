@@ -152,23 +152,23 @@ const calmDrop = twice($("drop"), tried(async () => {
   drawList();
 }));
 
-// Everything shown, as text to paste into any chat.
-function asText() {
+// Everything shown, as Markdown to paste anywhere.
+function asMarkdown() {
+  const line = (text) => text.replace(/\s+/g, " ").trim();
   const pages = shown.map((record) =>
     [
-      `## ${record.title}`,
-      record.url,
-      record.pageNote && `My note on the page: ${record.pageNote}`,
+      `## [${line(record.title).replace(/([[\]])/g, "\\$1")}](${record.url})`,
+      record.pageNote,
       ...record.notes.map((note) => {
-        if (note.kind === "drawing") return note.at.quote && !record.notes.some((n) => n.id === note.by) ? `I drew a mark on the page by "${note.at.quote.exact}"` : "";
-        if (note.kind === "text") return `Written in the margin: ${note.comment}${note.at.quote ? `\n(beside "${note.at.quote.exact}")` : ""}`;
-        return `> ${note.quote.exact.replace(/\s+/g, " ")}${record.notes.some((n) => n.by === note.id) ? "\n(I drew a mark by this one, so it matters to me)" : ""}${note.comment ? `\nMy comment: ${note.comment}` : ""}`;
+        if (note.kind === "drawing") return note.at.quote && !record.notes.some((n) => n.id === note.by) ? `> ${line(note.at.quote.exact)}\n\n(marked)` : "";
+        if (note.kind === "text") return `${note.at.quote ? `> ${line(note.at.quote.exact)}\n\n` : ""}${note.comment}`;
+        return [`> ${line(note.quote.exact)}`, record.notes.some((n) => n.by === note.id) && "(marked)", note.comment].filter(Boolean).join("\n\n");
       }),
     ]
       .filter(Boolean)
       .join("\n\n"),
   );
-  return `These are my highlights and comments from what I've been reading. Pull them together, and point out connections, disagreements, and gaps between the sources that I might have missed. Quote the source for each.\n\n${pages.join("\n\n")}\n`;
+  return `${pages.join("\n\n")}\n`;
 }
 
 // ---- A saved copy, which can be marked up like the page itself.
@@ -292,9 +292,9 @@ function draw() {
 
 $("search").addEventListener("input", drawList);
 $("copy-notes").addEventListener("click", tried(async () => {
-  await navigator.clipboard.writeText(asText());
+  await navigator.clipboard.writeText(asMarkdown());
   $("copy-notes").textContent = "Copied";
-  setTimeout(() => ($("copy-notes").textContent = "Copy for chat"), 1500);
+  setTimeout(() => ($("copy-notes").textContent = "Copy as Markdown"), 1500);
 }));
 $("back").addEventListener("click", () => (location.hash = ""));
 $("original").addEventListener("click", () => browser.tabs.create({ url: open.url }));
