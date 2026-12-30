@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Margin</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main id="list">
+      <h1>Margin</h1>
+      <p id="cant" hidden>Margin can't mark that page. PDFs and some of Safari's own pages don't allow it.</p>
+      <nav id="projects" aria-label="Projects"></nav>
+      <div id="name-row" class="tools" hidden>
+        <input id="name" maxlength="60" aria-label="Project name" placeholder="Project name" />
+        <button id="name-save">Save</button>
+        <button id="name-cancel">Cancel</button>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search" aria-label="Search titles, highlights, and comments" />
+        <button id="copy-notes">Copy for chat</button>
+        <button id="rename">Rename project</button>
+        <button id="drop">Delete project</button>
+      </div>
+      <ul id="pages"></ul>
+      <p id="message" class="quiet">Loading…</p>
+    </main>
+    <div id="reader" hidden>
+      <iframe id="copy" title="Saved page" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <aside>
+        <div class="row">
+          <button id="back">Back</button>
+          <button id="original">Original</button>
+          <button id="trash">Remove</button>
+        </div>
+        <h2 id="title"></h2>
+        <div id="about" class="quiet"></div>
+        <select id="move" aria-label="Project"></select>
+        <div id="copies" class="row"></div>
+        <div id="page-note"></div>
+        <div id="notes"></div>
+      </aside>
+    </div>
+    <script src="anchor.js"></script>
+    <script src="snapshot.js"></script>
+    <script src="annotator.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>
