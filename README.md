@@ -2,7 +2,7 @@
 
 Mark up any web page in Safari. Highlight it, comment on it, write in the margins, draw a star next to the good part. Everything saves as plain files on your Mac.
 
-[![Margin marking up the Wikipedia page for the toco toucan](media/margin.webp)](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.2/media/margin.mp4)
+[![Margin marking up the Wikipedia page for the toco toucan](media/margin.webp)](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.3/media/margin.mp4)
 
 ## What it does
 

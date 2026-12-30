@@ -297,6 +297,14 @@ $("copy-notes").addEventListener("click", tried(async () => {
   setTimeout(() => ($("copy-notes").textContent = "Copy as Markdown"), 1500);
 }));
 $("back").addEventListener("click", () => (location.hash = ""));
+// The notes beside a saved page can be put away, to read it at full width.
+function notesShown(shown) {
+  document.querySelector("aside").hidden = !shown;
+  $("show-notes").hidden = shown;
+  $(shown ? "hide-notes" : "show-notes").focus({ preventScroll: true });
+}
+$("hide-notes").addEventListener("click", () => notesShown(false));
+$("show-notes").addEventListener("click", () => notesShown(true));
 $("original").addEventListener("click", () => browser.tabs.create({ url: open.url }));
 // Removed pages move to ~/Margin/Removed.
 const calmTrash = twice($("trash"), tried(async () => {
