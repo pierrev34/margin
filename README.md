@@ -4,8 +4,6 @@ Mark up any web page in Safari. Highlight it, comment on it, write in the margin
 
 [![Margin marking up the Wikipedia page for the toco toucan](media/margin.webp)](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.0/media/margin.mp4)
 
-[Watch it full size](https://cdn.jsdelivr.net/gh/pierrev34/margin@v1.0.0/media/margin.mp4) (40 seconds, no sound)
-
 ## What it does
 
 - **Highlight** text, and comment on it
